@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infografía: Proyecto Transformer - Unificación Semántica</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0f172a;
+            color: #e2e8f0;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Animaciones personalizadas */
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .delay-100 { animation-delay: 0.1s; }
+        .delay-200 { animation-delay: 0.2s; }
+        .delay-300 { animation-delay: 0.3s; }
+        .delay-500 { animation-delay: 0.5s; }
+
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px -10px rgba(56, 189, 248, 0.3);
+            border-color: #38bdf8;
+        }
+
+        .gradient-text {
+            background: linear-gradient(to right, #38bdf8, #818cf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        /* Loading Bar Animation */
+        .loading-bar {
+            width: 0%;
+            height: 4px;
+            background: linear-gradient(to right, #3b82f6, #8b5cf6);
+            transition: width 0.1s linear;
+        }
+    </style>
+</head>
+<body class="relative">
+
+    <!-- Fondo animado sutil -->
+    <div class="fixed inset-0 z-0 pointer-events-none">
+        <div class="absolute top-0 left-1/4 w-px h-full bg-slate-800 opacity-20"></div>
+        <div class="absolute top-0 left-2/4 w-px h-full bg-slate-800 opacity-20"></div>
+        <div class="absolute top-0 left-3/4 w-px h-full bg-slate-800 opacity-20"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="relative z-10 py-20 text-center px-4">
+        <div class="max-w-4xl mx-auto fade-in-up">
+            <p class="text-slate-400 font-semibold tracking-wider mb-2 uppercase text-sm">Universidad Andina del Cusco</p>
+            <h1 class="text-5xl md:text-6xl font-extrabold mb-6">
+                Unificación Semántica con <br>
+                <span class="gradient-text">Arquitectura Transformer</span>
+            </h1>
+            <p class="text-xl text-slate-300 max-w-2xl mx-auto">
+                Resolviendo el caos de datos en inventarios mediante Inteligencia Artificial y Modelos de Lenguaje.
+            </p>
+            <div class="mt-8 flex justify-center gap-4 text-sm text-slate-400 fade-in-up delay-200">
+                <span class="px-4 py-1 rounded-full border border-slate-700 bg-slate-800"><i class="fas fa-user-friends mr-2"></i>Paz Loaiza & Quispe Bravo</span>
+                <span class="px-4 py-1 rounded-full border border-slate-700 bg-slate-800"><i class="fas fa-calendar-alt mr-2"></i>2025</span>
+            </div>
+            <!-- Nuevo Botón de Scroll -->
+            <div class="mt-10 fade-in-up delay-300">
+                <a href="#demo-section" class="inline-flex items-center px-6 py-3 bg-blue-600 hover:bg-blue-500 text-white font-bold rounded-full transition-all shadow-lg shadow-blue-500/30">
+                    <i class="fas fa-play mr-2"></i> Probar Demo Ahora
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Sección 1: El Problema -->
+    <section class="relative z-10 py-16 px-4 bg-slate-900/50">
+        <div class="max-w-6xl mx-auto">
+            <div class="flex flex-col md:flex-row items-center gap-12">
+                <div class="md:w-1/2 fade-in-up delay-100">
+                    <div class="inline-block p-3 rounded-lg bg-red-500/10 text-red-400 mb-4 border border-red-500/20">
+                        <i class="fas fa-exclamation-triangle mr-2"></i> El Desafío
+                    </div>
+                    <h2 class="text-3xl font-bold mb-4">Datos "Sucios" e Inconsistentes</h2>
+                    <p class="text-slate-300 leading-relaxed mb-6">
+                        Los inventarios manuales generan múltiples nombres para un mismo producto, causando duplicidad, reportes erróneos y pérdidas económicas. Los métodos tradicionales (SQL LIKE) fallan al detectar estas variantes.
+                    </p>
+                    
+                    <!-- Ejemplo Visual del Problema -->
+                    <div class="bg-slate-800 p-6 rounded-xl border border-slate-700 relative overflow-hidden">
+                        <div class="text-xs text-slate-500 uppercase mb-2">Base de Datos Actual</div>
+                        <ul class="space-y-3 font-mono text-sm">
+                            <li class="flex items-center text-red-300"><i class="fas fa-times-circle mr-3"></i> ID_01: Ryzen 5 3600</li>
+                            <li class="flex items-center text-red-300"><i class="fas fa-times-circle mr-3"></i> ID_02: AMD R5 Processr</li>
+                            <li class="flex items-center text-red-300"><i class="fas fa-times-circle mr-3"></i> ID_03: Proc. Ryzen 5</li>
+                        </ul>
+                        <div class="absolute right-4 top-1/2 -translate-y-1/2 text-6xl text-red-500 opacity-10">
+                            <i class="fas fa-database"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="md:w-1/2 fade-in-up delay-300 flex justify-center">
+                    <!-- Icono Gigante Animado -->
+                    <div class="relative w-64 h-64 flex items-center justify-center">
+                        <div class="absolute inset-0 bg-blue-500/20 rounded-full animate-ping"></div>
+                        <div class="relative z-10 bg-slate-800 p-8 rounded-full border-4 border-blue-500 shadow-2xl shadow-blue-500/50">
+                            <i class="fas fa-brain text-8xl text-blue-400"></i>
+                        </div>
+                        <div class="absolute -bottom-4 bg-slate-900 px-4 py-1 rounded border border-slate-700 text-sm font-mono text-blue-300">
+                            ¿Solución? NLP
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección 2: La Solución (Arquitectura) -->
+    <section class="relative z-10 py-16 px-4">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16 fade-in-up">
+                <h2 class="text-3xl font-bold mb-2">Arquitectura <span class="text-blue-400">Transformer</span></h2>
+                <p class="text-slate-400">Modelo: <code class="bg-slate-800 px-2 py-1 rounded text-blue-300">all-MiniLM-L6-v2</code></p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Tarjeta 1 -->
+                <div class="bg-slate-800/50 p-8 rounded-2xl border border-slate-700 card-hover fade-in-up delay-100">
+                    <div class="w-12 h-12 bg-indigo-500/20 rounded-lg flex items-center justify-center mb-6 text-indigo-400">
+                        <i class="fas fa-project-diagram text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Encoder-Only</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Utilizamos solo la parte del codificador (como BERT) para transformar texto en representaciones numéricas (embeddings) densas.
+                    </p>
+                </div>
+
+                <!-- Tarjeta 2 -->
+                <div class="bg-slate-800/50 p-8 rounded-2xl border border-slate-700 card-hover fade-in-up delay-200">
+                    <div class="w-12 h-12 bg-pink-500/20 rounded-lg flex items-center justify-center mb-6 text-pink-400">
+                        <i class="fas fa-eye text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Self-Attention</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        El modelo "entiende" que <b>Ryzen</b> y <b>AMD</b> están relacionados semánticamente, ignorando errores ortográficos o abreviaturas.
+                    </p>
+                </div>
+
+                <!-- Tarjeta 3 -->
+                <div class="bg-slate-800/50 p-8 rounded-2xl border border-slate-700 card-hover fade-in-up delay-300">
+                    <div class="w-12 h-12 bg-emerald-500/20 rounded-lg flex items-center justify-center mb-6 text-emerald-400">
+                        <i class="fas fa-layer-group text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Clustering</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Agrupamos los vectores resultantes por similitud coseno. Si dos textos significan lo mismo, sus vectores estarán cerca.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección 3: Resultados y Demo Interactiva -->
+    <section id="demo-section" class="relative z-10 py-20 px-4 bg-gradient-to-b from-slate-900 to-black">
+        <div class="max-w-6xl mx-auto">
+            
+            <div class="text-center mb-10 fade-in-up">
+                <h2 class="text-3xl font-bold mb-4">Simulación en Tiempo Real</h2>
+                <p class="text-slate-400">Interactúa con el modelo: Edita los datos de entrada y observa cómo el Transformer los unifica.</p>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-8 items-start fade-in-up delay-100">
+                
+                <!-- Panel de Control (Simulación) -->
+                <div class="bg-slate-800 rounded-2xl border border-slate-700 overflow-hidden shadow-2xl">
+                    <div class="bg-slate-900/50 px-6 py-4 border-b border-slate-700 flex justify-between items-center">
+                        <h3 class="font-bold text-white"><i class="fas fa-terminal mr-2 text-blue-400"></i> Consola de Inventario</h3>
+                        <span class="text-xs bg-green-500/20 text-green-400 px-2 py-1 rounded">Sistema Activo</span>
+                    </div>
+                    
+                    <div class="p-6 space-y-6">
+                        <!-- Input Area -->
+                        <div>
+                            <label class="block text-sm text-slate-400 mb-2">Entrada de Datos (Texto "Sucio"):</label>
+                            <textarea id="inputData" class="w-full h-32 bg-black/30 border border-slate-600 rounded-lg p-3 text-sm font-mono text-slate-300 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none transition-colors" spellcheck="false">Ryzen 5 3600
+AMD R5 3600 Processr
+Proc. Ryzen 5 (3600)
+Monitor Samsung 24
+Samsung 24 inch Screen
+Nvidia RTX 3060
+GeForce 3060 12GB</textarea>
+                            <p class="text-xs text-slate-500 mt-2 text-right">Puedes editar este texto antes de procesar.</p>
+                        </div>
+
+                        <!-- Controls -->
+                        <div class="flex items-center justify-between">
+                            <div class="text-sm text-slate-400">
+                                Modelo: <span class="text-white font-mono">MiniLM-L6</span>
+                            </div>
+                            <button onclick="runSimulation()" id="processBtn" class="px-6 py-2 bg-blue-600 hover:bg-blue-500 text-white font-bold rounded-lg transition-all flex items-center shadow-lg shadow-blue-600/20 active:scale-95">
+                                <i class="fas fa-cogs mr-2"></i> Procesar / Unificar
+                            </button>
+                        </div>
+
+                        <!-- Loading State -->
+                        <div id="loadingContainer" class="hidden">
+                            <div class="flex justify-between text-xs text-blue-300 mb-1">
+                                <span>Generando Embeddings...</span>
+                                <span id="progressText">0%</span>
+                            </div>
+                            <div class="w-full bg-slate-700 rounded-full h-1.5 overflow-hidden">
+                                <div id="progressBar" class="loading-bar"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Resultados Visuales -->
+                <div class="bg-slate-800 rounded-2xl border border-slate-700 overflow-hidden shadow-2xl h-full min-h-[400px] flex flex-col">
+                    <div class="bg-slate-900/50 px-6 py-4 border-b border-slate-700">
+                        <h3 class="font-bold text-white"><i class="fas fa-table mr-2 text-green-400"></i> Resultados Unificados</h3>
+                    </div>
+                    
+                    <div id="resultsArea" class="p-6 flex-1 overflow-auto">
+                        <!-- Estado Inicial -->
+                        <div id="emptyState" class="h-full flex flex-col items-center justify-center text-slate-500 py-10">
+                            <i class="fas fa-arrow-left text-4xl mb-4 animate-bounce text-slate-600"></i>
+                            <p>Presiona "Procesar" para ver la magia de la IA.</p>
+                        </div>
+
+                        <!-- Tabla de Resultados (Oculta inicialmente) -->
+                        <div id="resultsTable" class="hidden animate-fade-in">
+                            <table class="w-full text-sm text-left">
+                                <thead class="text-xs text-slate-400 uppercase bg-slate-700/50">
+                                    <tr>
+                                        <th class="px-3 py-2 rounded-l-lg">Original (Sucio)</th>
+                                        <th class="px-3 py-2">Grupo Detectado</th>
+                                        <th class="px-3 py-2 text-right rounded-r-lg">Confianza</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tableBody" class="font-mono text-slate-300 divide-y divide-slate-700">
+                                    <!-- JS will populate this -->
+                                </tbody>
+                            </table>
+                            
+                            <div class="mt-6 p-4 bg-green-500/10 border border-green-500/20 rounded-lg text-center">
+                                <p class="text-green-400 font-bold text-lg"><i class="fas fa-check-circle mr-2"></i> Unificación Completa</p>
+                                <p class="text-xs text-green-300/70">Datos reducidos en un 20%</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 text-center text-slate-500 text-sm border-t border-slate-800 bg-slate-900">
+        <p>Implementación de Arquitectura Transformer - Actividad Práctica 2025</p>
+        <p class="text-xs mt-2 opacity-50">Simulación Cliente realizada con JavaScript</p>
+    </footer>
+
+    <script>
+        // Lógica de Animaciones al hacer Scroll
+        document.addEventListener('DOMContentLoaded', () => {
+            const observerOptions = { threshold: 0.1 };
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.animationPlayState = 'running';
+                        entry.target.classList.remove('opacity-0');
+                    }
+                });
+            }, observerOptions);
+            document.querySelectorAll('.fade-in-up').forEach(el => observer.observe(el));
+        });
+
+        // Lógica de la Simulación
+        function runSimulation() {
+            const btn = document.getElementById('processBtn');
+            const loader = document.getElementById('loadingContainer');
+            const bar = document.getElementById('progressBar');
+            const txt = document.getElementById('progressText');
+            const empty = document.getElementById('emptyState');
+            const table = document.getElementById('resultsTable');
+            const tbody = document.getElementById('tableBody');
+            const inputVal = document.getElementById('inputData').value;
+
+            // UI Reset
+            btn.disabled = true;
+            btn.classList.add('opacity-50', 'cursor-not-allowed');
+            loader.classList.remove('hidden');
+            empty.classList.add('hidden');
+            table.classList.add('hidden');
+            
+            // Simular Progreso
+            let width = 0;
+            const interval = setInterval(() => {
+                if (width >= 100) {
+                    clearInterval(interval);
+                    finishSimulation(inputVal);
+                } else {
+                    width += Math.random() * 15; // Random jumps to look real
+                    if(width > 100) width = 100;
+                    bar.style.width = width + '%';
+                    txt.innerText = Math.round(width) + '%';
+                }
+            }, 200);
+
+            function finishSimulation(text) {
+                // UI Cleanup
+                setTimeout(() => {
+                    loader.classList.add('hidden');
+                    btn.disabled = false;
+                    btn.classList.remove('opacity-50', 'cursor-not-allowed');
+                    table.classList.remove('hidden');
+                    
+                    // Procesar texto
+                    const lines = text.split('\n').filter(line => line.trim() !== '');
+                    let html = '';
+                    
+                    // Algoritmo "Dummy" de Agrupamiento para la Demo
+                    // En la vida real esto sería el backend de Python
+                    lines.forEach(line => {
+                        const lower = line.toLowerCase();
+                        let group = "Desconocido";
+                        let confidence = (Math.random() * (0.99 - 0.85) + 0.85).toFixed(2);
+                        let colorClass = "text-slate-400";
+
+                        if(lower.includes('ryzen') || lower.includes('r5')) {
+                            group = "AMD Ryzen 5 3600";
+                            colorClass = "text-orange-400"; // AMD color
+                        } else if (lower.includes('samsung') || lower.includes('screen')) {
+                            group = "Monitor Samsung 24\"";
+                            colorClass = "text-blue-400"; // Samsung color
+                        } else if (lower.includes('nvidia') || lower.includes('3060') || lower.includes('geforce')) {
+                            group = "Nvidia RTX 3060";
+                            colorClass = "text-green-400"; // Nvidia color
+                        }
+
+                        html += `
+                            <tr class="hover:bg-slate-700/30 transition-colors">
+                                <td class="px-3 py-3">${line}</td>
+                                <td class="px-3 py-3 font-bold ${colorClass}">${group}</td>
+                                <td class="px-3 py-3 text-right text-xs text-slate-500">${confidence}</td>
+                            </tr>
+                        `;
+                    });
+                    
+                    tbody.innerHTML = html;
+                    
+                }, 500);
+            }
+        }
+    </script>
+</body>
+</html>
